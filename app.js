@@ -23,14 +23,27 @@ let returningToStudy = false;
 try {
   const [storedTime,mode] = (sessionStorage.getItem(casesReturnKey)||'').split(':');
   const requestedAt = Number(storedTime);
-  returningToCases = requestedAt > 0 && Date.now() - requestedAt < 10 * 60 * 1000;
+  const returnWindow = (mode === 'study' ? 60 : 10) * 60 * 1000;
+  returningToCases = requestedAt > 0 && Date.now() - requestedAt < returnWindow;
   returningToStudy = returningToCases && mode === 'study';
   sessionStorage.removeItem(casesReturnKey);
 } catch {}
 const teamPage = document.documentElement.dataset.hanaView === 'study' || (returningToStudy&&page.searchParams.get('admin')==='1');
+const kakaoStudyBrowser = teamPage && /KAKAOTALK/i.test(navigator.userAgent) && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const adminMode = teamPage || page.searchParams.get('admin') === '1';
 const casesOnly = teamPage || (adminMode && (page.searchParams.get('view') === 'cases' || returningToCases));
 const root=document.getElementById('ulilife-preview'), $=s=>root.querySelector(s);
+let googleSignupLink;
+if(teamPage){
+ const signupLine=document.createElement('p');
+ signupLine.className='ul-sub';
+ googleSignupLink=document.createElement('a');
+ googleSignupLink.href='https://accounts.google.com/signup';
+ googleSignupLink.target='_blank';
+ googleSignupLink.rel='noopener noreferrer';
+ signupLine.append(googleSignupLink);
+ $('#ul-google-help').after(signupLine);
+}
 if (casesOnly) {
   if(teamPage&&returningToStudy)history.replaceState(history.state,'',new URL('./cases.html',page).href);
   else if (!teamPage&&page.searchParams.get('view') !== 'cases') {
@@ -177,6 +190,14 @@ Object.assign(translations, {
  '비밀번호':['Password','パスワード','密码'],
  '로그인':['Sign in','ログイン','登录'],
  'Google 계정으로 로그인':['Sign in with Google','Google でログイン','使用 Google 登录'],
+ '팀 학습 로그인':['Team study sign-in','チーム学習ログイン','团队学习登录'],
+ 'Google 계정으로 계속하기':['Continue with Google','Google で続ける','使用 Google 账号继续'],
+ 'Google 계정이 없으신가요? 계정 만들기':['No Google account? Create one','Google アカウントをお持ちでない方はこちら','没有 Google 账号？创建账号'],
+ '브라우저에서 Google로 계속하기':['Continue with Google in your browser','ブラウザで Google に進む','在浏览器中使用 Google 继续'],
+ 'Google 계정을 선택하세요. 처음 오신 분은 자동 가입되며, 개인 학습 서약에 동의하면 영상을 볼 수 있습니다.':['Choose a Google account. New members are registered automatically and can watch after accepting the personal study pledge.','Google アカウントを選択してください。初回は自動登録され、個人学習の誓約に同意すると視聴できます。','请选择 Google 账号。首次使用将自动注册，同意个人学习承诺后即可观看。'],
+ '새 창이 열리지 않으면 카카오톡 메뉴에서 ‘다른 브라우저로 열기’를 선택해 주세요.':['If the browser does not open, choose Open in another browser from the KakaoTalk menu.','開かない場合はカカオトークのメニューで「他のブラウザで開く」を選んでください。','如果没有打开，请在 KakaoTalk 菜单中选择使用其他浏览器打开。'],
+ '이 계정으로는 팀 학습 자료를 열람할 수 없습니다.':['This account cannot access the team study library.','このアカウントではチーム学習資料を閲覧できません。','此账号无法访问团队学习资料。'],
+ '팀 학습 가입 상태를 확인할 수 없습니다. 다시 로그인해 주세요.':['Could not check your team study account. Please sign in again.','登録状況を確認できませんでした。再度ログインしてください。','无法确认团队学习注册状态，请重新登录。'],
  '개인정보 안내':['Privacy','プライバシー','隐私说明'],
  '구글 계정으로 간편하게 로그인하세요.':['Sign in with your Google account.','Google アカウントでログインしてください。','使用 Google 账号登录。'],
  '이 계정에는 관리자 권한이 없습니다.':['This account does not have administrator access.','このアカウントには管理者権限がありません。','此账号没有管理员权限。'],
@@ -246,11 +267,17 @@ const preparedPublish=$('#ul-prepared-publish');if(preparedPublish){preparedPubl
 root.lang=locale;document.documentElement.lang=locale;$('#ul-locale').value=locale;textNodes.forEach(({node,key})=>node.textContent=t(key));attrs.forEach(({el,name,key})=>el.setAttribute(name,t(key)));$('#ul-auth-title').textContent=t(auth.initialized?'관리자 로그인':'관리자 비밀번호 설정');$('#ul-auth-submit').textContent=t(auth.initialized?'로그인':'설정하고 시작하기');$('#ul-auth-description').textContent=t(auth.initialized?'설정한 관리자 비밀번호를 입력하세요.':'비밀번호를 10자 이상으로 정하세요. 이 컴퓨터의 관리자 계정에만 사용됩니다.');$('#ul-auth-form').elements.password.autocomplete=auth.initialized?'current-password':'new-password';$('#ul-form-title').textContent=t(editId?'자료 수정':'새 자료 등록');$('#ul-save').textContent=t(editId?'저장하기':'등록하기');$('#ul-file-label').textContent=t(editId?'등록된 PDF를 유지합니다. 새 파일을 선택하면 교체됩니다.':'PDF 최대 15MB · 이 컴퓨터에 저장합니다.');if(backend){$('#ul-auth-description').textContent=locale==='ko'?'수파베이스에서 만든 관리자 이메일과 비밀번호를 입력하세요.':'Sign in with your administrator email and password.';$('#ul-file-label').textContent=locale==='ko'?'PDF 최대 15MB':'PDF · Max 15MB';}
 $('#ul-auth-form').hidden=!adminMode;
 if(!adminMode){$('#ul-auth-title').textContent=t('로그인');$('#ul-auth-description').textContent=t('구글 계정으로 간편하게 로그인하세요.');}
-if(teamPage){$('#ul-auth-title').textContent='팀 학습 로그인';$('#ul-auth-description').textContent='열람 권한이 등록된 이메일로 로그인해 주세요.';}
+if(teamPage){
+ $('#ul-auth-title').textContent=t('팀 학습 로그인');
+ $('#ul-auth-description').textContent=t('Google 계정을 선택하세요. 처음 오신 분은 자동 가입되며, 개인 학습 서약에 동의하면 영상을 볼 수 있습니다.');
+ $('#ul-google-login').textContent=t(kakaoStudyBrowser?'브라우저에서 Google로 계속하기':'Google 계정으로 계속하기');
+ googleSignupLink.textContent=t('Google 계정이 없으신가요? 계정 만들기');
+ googleSignupLink.parentElement.hidden=!auth.googleEnabled||kakaoStudyBrowser;
+}
 $('#ul-google-login').hidden=!backend||!auth.googleEnabled;
-$('#ul-google-login').disabled=!auth.googleSupported;
-$('#ul-google-help').hidden=!backend||!auth.googleEnabled||auth.googleSupported;
-$('#ul-google-help').textContent=t('구글 로그인을 사용하려면 최신 앱으로 업데이트하거나 웹 브라우저에서 열어 주세요.');
+$('#ul-google-login').disabled=!auth.googleSupported&&!kakaoStudyBrowser;
+$('#ul-google-help').hidden=!backend||!auth.googleEnabled||(auth.googleSupported&&!kakaoStudyBrowser);
+$('#ul-google-help').textContent=t(kakaoStudyBrowser?'새 창이 열리지 않으면 카카오톡 메뉴에서 ‘다른 브라우저로 열기’를 선택해 주세요.':'구글 로그인을 사용하려면 최신 앱으로 업데이트하거나 웹 브라우저에서 열어 주세요.');
 $('#ul-admin-nav').hidden=!auth.authenticated;
 $('#ul-login').hidden=teamPage||!adminMode||auth.authenticated;
 $('#ul-user-login').hidden=adminMode||!backend||!auth.googleEnabled||auth.signedIn;
@@ -286,11 +313,22 @@ async function refresh(){
  if(!adminMode)auth.authenticated=false;
  applyLocale();
  if(teamPage){
-  const access=auth.signedIn?await api('/api/experiences/study/access'):studyAccess;
+  let access=studyAccess;
+  try {
+   if(auth.signedIn)access=await api('/api/experiences/study/access');
+  } catch {
+   if(request===authRequest){show('auth');$('#ul-auth-notice').textContent=t('팀 학습 가입 상태를 확인할 수 없습니다. 다시 로그인해 주세요.');}
+   return;
+  }
   if(request!==authRequest)return;
   studyAccess=access;
-  $('#ul-auth-notice').textContent=auth.loginError||(auth.signedIn&&!access.allowed?'이 계정의 팀 학습 열람 권한이 등록되지 않았습니다.':'');
+  $('#ul-auth-notice').textContent=auth.loginError||(auth.signedIn&&!access.allowed?t('이 계정으로는 팀 학습 자료를 열람할 수 없습니다.'):'');
   show(auth.loginError?'auth':'experiences');
+  if(page.searchParams.get('signin')==='google'){
+   page.searchParams.delete('signin');
+   history.replaceState(history.state,'',page.href);
+   if(!auth.signedIn&&!auth.loginError&&auth.googleEnabled&&auth.googleSupported&&!kakaoStudyBrowser)await startGoogleLogin();
+  }
   return;
  }
  if(auth.loginError){$('#ul-auth-notice').textContent=t(auth.loginError);show('auth');}
@@ -308,7 +346,24 @@ $('#ul-search').addEventListener('input',()=>{render();detailId=null;$('#ul-deta
 function reset(){editId=null;$('#ul-form').reset();$('#ul-cancel').hidden=true;applyLocale();}
 $('#ul-cancel').addEventListener('click',reset);
 $('#ul-auth-form').addEventListener('submit',async e=>{e.preventDefault();const button=$('#ul-auth-submit');button.disabled=true;$('#ul-auth-notice').textContent='';try {await api(teamPage?'/api/experiences/study/login':auth.initialized?'/api/auth/login':'/api/auth/setup',{email:e.target.elements.email.value,password:e.target.elements.password.value});e.target.reset();await refresh();if(!teamPage)show('admin');}catch(error){$('#ul-auth-notice').textContent=t(error.message);}finally{button.disabled=false;}});
-$('#ul-google-login').addEventListener('click',async()=>{const button=$('#ul-google-login');button.disabled=true;$('#ul-auth-notice').textContent='';try{const result=await api('/api/auth/google',{});if(casesOnly)try{sessionStorage.setItem(casesReturnKey,Date.now()+(teamPage?':study':':admin'));}catch{}location.assign(result.url);}catch(error){$('#ul-auth-notice').textContent=t(error.message);button.disabled=!auth.googleSupported;}});
+async function startGoogleLogin(){
+ if(kakaoStudyBrowser){
+  const studyUrl=new URL('./cases.html',page);
+  studyUrl.searchParams.set('share','2');
+  studyUrl.searchParams.set('signin','google');
+  location.assign('kakaotalk://web/openExternal?url='+encodeURIComponent(studyUrl.href));
+  return;
+ }
+ const button=$('#ul-google-login');
+ button.disabled=true;
+ $('#ul-auth-notice').textContent='';
+ try{
+  const result=await api('/api/auth/google',{});
+  if(casesOnly)sessionStorage.setItem(casesReturnKey,Date.now()+(teamPage?':study':':admin'));
+  location.assign(result.url);
+ }catch(error){$('#ul-auth-notice').textContent=t(error.message);button.disabled=!auth.googleSupported;}
+}
+$('#ul-google-login').addEventListener('click',startGoogleLogin);
 $('#ul-study-pledge-form').addEventListener('submit',async event=>{
  event.preventDefault();
  if(!teamPage||!studyAccess.allowed||!event.target.elements.accepted.checked)return;
