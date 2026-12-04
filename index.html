@@ -29,15 +29,18 @@
     const age=Date.now()-Math.max(started,legacyTime);
     const pending=age>=0&&age<60*60*1000;
     const response=params.get('oauth')==='google'||params.has('code')||params.has('error')||hash.has('error');
+    const teamTab=sessionStorage.getItem('hana-team-cases-active-tab')==='1';
     const previousTeamLogin='hana-team-cases-web-v1-code-verifier' in sessionStorage;
     const appLogin='olylifebiz-cloud-session-code-verifier' in sessionStorage;
     const explicitApp=params.has('admin')||params.has('app');
-    if(!response&&explicitApp){
+    if(response&&!pending&&appLogin&&(explicitApp||sessionStorage.getItem('olylink-study-return')==='1'))return;
+    if(!response&&(explicitApp||!pending)){
+      sessionStorage.removeItem('hana-team-cases-active-tab');
       sessionStorage.removeItem('hana-team-cases-google-start');
       if(legacyTime)sessionStorage.removeItem('olylink-cases-return');
       return;
     }
-    if(!pending&&!(response&&previousTeamLogin&&!appLogin))return;
+    if(!pending&&!(response&&(teamTab||(previousTeamLogin&&!appLogin))))return;
     const target=new URL('./cases.html?share=2',url);
     if(response){
       target.searchParams.set('oauth','google');
