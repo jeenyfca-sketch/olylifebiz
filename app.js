@@ -13,7 +13,7 @@ const {editedCaseCuration:caseCuration,getCaseCuration,curateCases,curationCount
 const {allCaseVideos,allGroupCases,caseBrowseGroups,caseBrowseTranslations,getCaseBrowseScope,getCaseBrowseSearchLabels,getCaseBrowseTags,productUseCases} =
   await import(new URL('./case-browse.js?v=4dcd54db3e99',document.baseURI));
 const {sourceWatchUrl} = await import(new URL('./subtitle-data.js?v=20261025-edited-clip-v1',document.baseURI));
-const subtitleModule = await import(new URL('./subtitle-player.js?v=20261115-study-view',document.baseURI));
+const subtitleModule = await import(new URL('./subtitle-player.js?v=275b840ebb6b',document.baseURI));
 const {getMaterialVideos} = await import(new URL('./material-videos.js?v=1',document.baseURI));
 const {groupMeetings} = await import(new URL('./meeting-schedule.js?v=1',document.baseURI));
 const page = new URL(location.href);
@@ -561,7 +561,7 @@ async function openSubtitles(id,button){
  const content=document.createElement('div');dialog.append(close,content);document.body.append(dialog);subtitleDialog=dialog;dialog.showModal();close.focus();
  close.addEventListener('click',closeSubtitles);dialog.addEventListener('cancel',event=>{event.preventDefault();closeSubtitles();});
  if(!selection?.usesPrivateEdit)subtitlePreparation=subtitleModule.prepareSubtitlePlayer(content,item);
- try{const data=await api('/api/experiences/'+(teamPage?'study/':'')+id+'/subtitles');if(request!==subtitleRequest||(teamPage?!canViewStudy():!auth.authenticated))return;subtitlePlayer=subtitleModule.mountSubtitlePlayer(content,data,{prepared:subtitlePreparation,mediaUrl:data.mediaUrl,excerpt,selectionLabel:selection?.label,studyOnly:teamPage});subtitlePreparation=null;}
+ try{const data=await api('/api/experiences/'+(teamPage?'study/':'')+id+'/subtitles');if(request!==subtitleRequest||(teamPage?!canViewStudy():!auth.authenticated))return;subtitlePlayer=subtitleModule.mountSubtitlePlayer(content,data,{prepared:subtitlePreparation,mediaUrl:data.mediaUrl,autoPlay:true,excerpt,selectionLabel:selection?.label,studyOnly:teamPage});subtitlePreparation=null;}
  catch(error){if(request===subtitleRequest){subtitlePreparation?.destroy();subtitlePreparation=null;content.textContent=error.message;if(error.status===401){clearCases();auth.authenticated=false;applyLocale();show('auth');}}}
 }
 root.addEventListener('click',event=>{const button=event.target.closest('[data-case-subtitle]');if(button)openSubtitles(button.dataset.caseSubtitle,button);});
