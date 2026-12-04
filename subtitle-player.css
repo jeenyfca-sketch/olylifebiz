@@ -7,7 +7,7 @@
 .oly-subtitles .os-frame{position:relative;aspect-ratio:16/9;min-height:200px;background:#000}
 .oly-subtitles iframe,.oly-subtitles video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
 .oly-subtitles .os-captions{padding:17px 15px;min-height:110px;text-align:center;border-top:1px solid #ffffff15;display:flex;flex-direction:column;justify-content:center}
-.oly-subtitles .os-ko{font-size:clamp(18px,2.7vw,24px);line-height:1.55;color:#fff;font-weight:700;white-space:pre-line;margin:0;word-break:keep-all}
+.oly-subtitles .os-ko{font-size:clamp(22px,3.5vw,34px);line-height:1.55;color:#fff;font-weight:700;white-space:pre-line;margin:0;word-break:keep-all}
 .oly-subtitles .os-original{font-size:14px;line-height:1.5;color:#D7E6EA;margin:10px 0 0}
 .oly-subtitles .os-uncertain{color:#f2cc91;font-size:11px;display:block;margin-top:8px}
 .oly-subtitles [hidden]{display:none!important}
@@ -29,10 +29,10 @@
 .oly-subtitles .os-expanded{position:fixed;inset:0;z-index:10010;border-radius:0;display:flex;flex-direction:column;background:#102B3A}
 .oly-subtitles .os-expanded .os-frame{flex:1;min-height:0;aspect-ratio:auto}
 .oly-subtitles .os-expanded .os-captions{flex-shrink:0;max-height:45vh;overflow:auto;padding-bottom:max(18px,env(safe-area-inset-bottom))}
-.oly-subtitles .os-expanded .os-ko{font-size:clamp(20px,3vw,30px)}
+.oly-subtitles .os-expanded .os-ko{font-size:clamp(24px,4vw,40px)}
 .oly-subtitles .os-expanded .os-bar,.oly-subtitles .os-expanded .os-controls{flex-shrink:0}
 .oly-subtitles button:focus-visible,.oly-subtitles select:focus-visible{outline:3px solid #137F7C;outline-offset:3px}
-@media(max-width:520px){.oly-subtitles .os-title{font-size:20px}.oly-subtitles .os-captions{padding:15px 12px;min-height:120px}.oly-subtitles .os-ko{font-size:18px}.oly-subtitles .os-original{font-size:12px}.oly-subtitles li button{font-size:13px;gap:8px}.oly-subtitles .os-expanded .os-ko{font-size:20px}}
-.oly-subtitle-dialog{width:min(960px,94vw);max-height:94dvh;overflow:auto;border:0;border-radius:18px;padding:16px;background:#F4F7F8;color:#102B3A}.oly-subtitle-dialog::backdrop{background:#102B3ABB}.oly-subtitle-dialog .os-close{display:block;margin:0 0 12px auto;border:0;border-radius:10px;padding:10px 24px;background:#137F7C;color:#ffffff;font:inherit;cursor:pointer}
+@media(max-width:520px){.oly-subtitles .os-title{font-size:20px}.oly-subtitles .os-captions{padding:15px 12px;min-height:120px}.oly-subtitles .os-ko{font-size:22px}.oly-subtitles .os-original{font-size:12px}.oly-subtitles li button{font-size:13px;gap:8px}.oly-subtitles .os-expanded .os-ko{font-size:24px}}
+.oly-subtitle-dialog{width:min(960px,94vw);max-height:94dvh;overflow:auto;border:0;border-radius:18px;padding:16px;background:#F4F7F8;color:#102B3A}.oly-subtitle-dialog::backdrop{background:#102B3ABB}.oly-subtitle-dialog .os-close{display:grid;place-items:center;margin:0 0 4px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:#102B3A;font:600 25px/1 system-ui;cursor:pointer}
 
-.oly-subtitles .os-bar button{background:#137F7C;border-color:#137F7C}.oly-subtitles .os-bar button:hover,.oly-subtitle-dialog .os-close:hover{background:#106C69}.oly-subtitles .os-bar button:focus-visible,.oly-subtitles .os-controls select:focus-visible{outline-color:#fff}
+.oly-subtitles .os-bar button{background:#137F7C;border-color:#137F7C}.oly-subtitles .os-bar button:hover{background:#106C69}.oly-subtitle-dialog .os-close:hover{background:#E4F2F1}.oly-subtitle-dialog .os-close:focus-visible{outline:2px solid #137F7C;outline-offset:2px}.oly-subtitles .os-bar button:focus-visible,.oly-subtitles .os-controls select:focus-visible{outline-color:#fff}

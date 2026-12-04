@@ -148,6 +148,7 @@ const translations={
  '선택한 파일 내려받기':['Download selected file','選択したファイルをダウンロード','下载所选文件'],
  '샘플 파일 · 다운로드 준비 중':['File not available yet','ファイル準備中','文件准备中'],
  '닫기':['Close','閉じる','关闭'],
+ '체험사례 목록으로 돌아가기':['Back to cases','体験事例一覧に戻る','返回体验案例列表'],
  '자료 수정':['Edit material','資料を編集','编辑资料'],
  '시안에 수정 반영':['Save to preview','プレビューに保存','保存到预览'],
  '제목을 입력해 주세요.':['Enter a title.','タイトルを入力してください。','请输入标题。'],
@@ -554,7 +555,9 @@ async function openSubtitles(id,button){
  if(!item)return;
  const selection=caseBrowseSelection(item),excerpt=selection?.excerpt;
  const dialog=document.createElement('dialog');dialog.className='oly-subtitle-dialog';dialog.setAttribute('aria-label','한국어 자막 영상');
- const close=document.createElement('button');close.type='button';close.textContent='닫기';close.className='os-close';
+ const close=document.createElement('button');close.type='button';close.className='os-close';
+ close.setAttribute('aria-label',t('체험사례 목록으로 돌아가기'));
+ const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='←';close.append(arrow);
  const content=document.createElement('div');dialog.append(close,content);document.body.append(dialog);subtitleDialog=dialog;dialog.showModal();close.focus();
  close.addEventListener('click',closeSubtitles);dialog.addEventListener('cancel',event=>{event.preventDefault();closeSubtitles();});
  if(!selection?.usesPrivateEdit)subtitlePreparation=subtitleModule.prepareSubtitlePlayer(content,item);
