@@ -13,7 +13,7 @@ const {editedCaseCuration:caseCuration,getCaseCuration,curateCases,curationCount
 const {allCaseVideos,allGroupCases,caseBrowseGroups,caseBrowseTranslations,getCaseBrowseScope,getCaseBrowseSearchLabels,getCaseBrowseTags,productUseCases} =
   await import(new URL('./case-browse.js?v=4dcd54db3e99',document.baseURI));
 const {sourceWatchUrl} = await import(new URL('./subtitle-data.js?v=20261025-edited-clip-v1',document.baseURI));
-const subtitleModule = await import(new URL('./subtitle-player.js?v=275b840ebb6b',document.baseURI));
+const subtitleModule = await import(new URL('./subtitle-player.js?v=069659fdf51e',document.baseURI));
 const {getMaterialVideos} = await import(new URL('./material-videos.js?v=1',document.baseURI));
 const {groupMeetings} = await import(new URL('./meeting-schedule.js?v=1',document.baseURI));
 const page = new URL(location.href);
