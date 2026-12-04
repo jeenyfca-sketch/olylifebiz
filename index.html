@@ -20,7 +20,38 @@
 <meta name="twitter:image:alt" content="하나 넥서스 · HANA NEXUS. Olylife 비지니스를 하나의 앱으로.">
 <meta name="theme-color" content="#102B3A">
 <link rel="stylesheet" href="./subtitle-player.css?v=91cde0208723" data-oly-subtitle-style>
-</head><body><div id="ulilife-preview">
+<script>(function recoverTeamLogin() {
+  try {
+    const url=new URL(location.href), params=url.searchParams, hash=new URLSearchParams(url.hash.slice(1));
+    const started=Number(sessionStorage.getItem('hana-team-cases-google-start'));
+    const legacy=sessionStorage.getItem('olylink-cases-return')||'';
+    const legacyTime=legacy.endsWith(':study')?Number(legacy.split(':')[0]):0;
+    const age=Date.now()-Math.max(started,legacyTime);
+    const pending=age>=0&&age<60*60*1000;
+    const response=params.get('oauth')==='google'||params.has('code')||params.has('error')||hash.has('error');
+    const previousTeamLogin='hana-team-cases-web-v1-code-verifier' in sessionStorage;
+    const appLogin='olylifebiz-cloud-session-code-verifier' in sessionStorage;
+    const explicitApp=params.has('admin')||params.has('app');
+    if(!response&&explicitApp){
+      sessionStorage.removeItem('hana-team-cases-google-start');
+      if(legacyTime)sessionStorage.removeItem('olylink-cases-return');
+      return;
+    }
+    if(!pending&&!(response&&previousTeamLogin&&!appLogin))return;
+    const target=new URL('./cases.html?share=2',url);
+    if(response){
+      target.searchParams.set('oauth','google');
+      for(const key of ['code','error']){
+        const value=params.get(key)||(key==='error'&&hash.get(key));
+        if(value)target.searchParams.set(key,value);
+      }
+    }
+    sessionStorage.removeItem('hana-team-cases-google-start');
+    if(legacyTime)sessionStorage.removeItem('olylink-cases-return');
+    document.documentElement.hidden=true;
+    location.replace(target.href);
+  } catch { /* Storage may be disabled on an ordinary app visit. */ }
+})()</script></head><body><div id="ulilife-preview">
   <div class="ul-stage">
     
     <section class="ul-phone" aria-label="하나 넥서스 · HANA NEXUS 모바일 화면">
@@ -320,4 +351,4 @@ html,body {margin:0;background:#F4F7F8}
 #ulilife-preview #ul-kakao-qr-panel {color:var(--ul-text)}
 </style>
 
-<script src="./cloud.js?v=ecd7cf67d397"></script><script src="./app.js?v=2a23180c5ca9"></script></body></html>
+<template id="app-entry"><script src="./cloud.js?v=ecd7cf67d397"></script><script src="./app.js?v=2a23180c5ca9"></script></template><script>if(!document.documentElement.hidden){for(const entry of document.getElementById("app-entry").content.querySelectorAll("script")){const script=document.createElement("script");script.async=false;script.src=entry.src;document.body.append(script);}}</script></body></html>
