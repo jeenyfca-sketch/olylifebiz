@@ -1,0 +1,350 @@
+<!doctype html><html lang="ko" prefix="og: https://ogp.me/ns#"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="application-name" content="NEXUS OlyLife"><meta name="apple-mobile-web-app-title" content="NEXUS OlyLife"><title>NEXUS OlyLife · HANA NEXUS</title>
+<meta name="description" content="하나 넥서스의 NEXUS OlyLife에서 올리라이프 제품과 교육 자료를 살펴보고 구글미팅 일정을 확인하세요.">
+<link rel="canonical" href="https://jeenyfca-sketch.github.io/olylifebiz/install.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="하나 넥서스 · HANA NEXUS">
+<meta property="og:title" content="하나 넥서스 · NEXUS OlyLife">
+<meta property="og:description" content="제품 소개부터 사업 설명, 연구 논문, 교육 영상, 구글미팅까지 한곳에서 확인하세요.">
+<meta property="og:url" content="https://jeenyfca-sketch.github.io/olylifebiz/install.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jeenyfca-sketch.github.io/olylifebiz/hana-nexus-share.jpg?v=20261222-odc-bangkok">
+<meta property="og:image:secure_url" content="https://jeenyfca-sketch.github.io/olylifebiz/hana-nexus-share.jpg?v=20261222-odc-bangkok">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="하나 넥서스 앱 홈에서 보는 올리라이프 제품, 학습 자료, 일정과 문의 메뉴">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="하나 넥서스 · NEXUS OlyLife">
+<meta name="twitter:description" content="하나 넥서스의 올리라이프 앱에서 제품과 교육 자료, 구글미팅 일정을 확인하세요.">
+<meta name="twitter:image" content="https://jeenyfca-sketch.github.io/olylifebiz/hana-nexus-share.jpg?v=20261222-odc-bangkok">
+<meta name="twitter:image:alt" content="하나 넥서스 앱 홈에서 보는 올리라이프 제품, 학습 자료, 일정과 문의 메뉴">
+<meta name="theme-color" content="#102B3A">
+<link rel="stylesheet" href="./subtitle-player.css?v=91cde0208723" data-oly-subtitle-style>
+<link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<script>if(new URLSearchParams(location.search).get('admin')==='1'){
+    document.querySelector('link[rel="manifest"]').href='./admin.webmanifest';
+    document.querySelector('meta[name="apple-mobile-web-app-title"]').content='하나넥서스 관리자';
+  }</script>
+<script>(function recoverTeamLogin() {
+  try {
+    const url=new URL(location.href), params=url.searchParams, hash=new URLSearchParams(url.hash.slice(1));
+    const started=Number(sessionStorage.getItem('hana-team-cases-google-start'));
+    const legacy=sessionStorage.getItem('olylink-cases-return')||'';
+    const legacyTime=legacy.endsWith(':study')?Number(legacy.split(':')[0]):0;
+    const age=Date.now()-Math.max(started,legacyTime);
+    const pending=age>=0&&age<60*60*1000;
+    const response=params.get('oauth')==='google'||params.has('code')||params.has('error')||hash.has('error');
+    const teamTab=sessionStorage.getItem('hana-team-cases-active-tab')==='1';
+    const previousTeamLogin='hana-team-cases-web-v1-code-verifier' in sessionStorage;
+    const appLogin='olylifebiz-cloud-session-code-verifier' in sessionStorage;
+    const explicitApp=params.has('admin')||params.has('app');
+    if(response&&!pending&&appLogin&&(explicitApp||sessionStorage.getItem('olylink-study-return')==='1'))return;
+    if(!response&&(explicitApp||!pending)){
+      sessionStorage.removeItem('hana-team-cases-active-tab');
+      sessionStorage.removeItem('hana-team-cases-google-start');
+      if(legacyTime)sessionStorage.removeItem('olylink-cases-return');
+      return;
+    }
+    if(!pending&&!(response&&(teamTab||(previousTeamLogin&&!appLogin))))return;
+    const target=new URL('./cases.html?share=2',url);
+    if(response){
+      target.searchParams.set('oauth','google');
+      for(const key of ['code','error']){
+        const value=params.get(key)||(key==='error'&&hash.get(key));
+        if(value)target.searchParams.set(key,value);
+      }
+    }
+    sessionStorage.removeItem('hana-team-cases-google-start');
+    if(legacyTime)sessionStorage.removeItem('olylink-cases-return');
+    document.documentElement.hidden=true;
+    location.replace(target.href);
+  } catch { /* Storage may be disabled on an ordinary app visit. */ }
+})()</script><style>
+#ulilife-preview {padding:20px 0;color-scheme:light;font-family:system-ui,'Malgun Gothic',sans-serif;--ul-bg:#F4F7F8;--ul-paper:#ffffff;--ul-text:#102B3A;--ul-muted:#45606D;--ul-line:#CBD8DD;--ul-primary:#137F7C;--ul-primary-hover:#106C69;--ul-primary-soft:#E4F2F1;--ul-header:#102B3A;--ul-on:#ffffff;--ul-green:var(--ul-primary-hover);--ul-soft:var(--ul-primary-soft);--ul-orange:#F4BF7B;--ul-orange-ink:#66400E;--ul-orange-soft:#FFF0DB;--ul-orange-text:#775022;--ul-radius:18px}
+#ulilife-preview * {box-sizing:border-box}
+#ulilife-preview [hidden] {display:none!important}
+#ulilife-preview .ul-stage {max-width:430px;margin:0 auto;padding:0 12px}
+#ulilife-preview[data-view="cases"] .ul-stage {max-width:736px}
+#ulilife-preview[data-view="cases"] .ul-can-link {display:none}
+#ulilife-preview[data-view="cases"] .story-name {text-align:center;font-size:26px;letter-spacing:-.03em;margin:0 0 12px}
+#ulilife-preview[data-view="cases"] .ul-item button[data-case-archive] {border-color:#b14e43;background:#fff;color:#94362b}
+#ulilife-preview[data-view="cases"] .ul-item button[data-case-archive]:hover {background:#fff2ed}
+#ulilife-preview[data-view="cases"] .ul-brand-grid {max-width:400px;margin-inline:auto}
+html[data-hana-view="study"] #ulilife-preview :is(.ul-app-nav,[data-panel="home"]) {display:none}
+#ulilife-preview .ul-study-terms {padding-inline-start:22px;line-height:1.65}
+#ulilife-preview .ul-study-terms li+li {margin-block-start:8px}
+#ulilife-preview label.ul-study-agreement {display:flex;align-items:center;gap:8px}
+#ulilife-preview .ul-study-agreement input {width:20px;height:20px;accent-color:var(--ul-primary)}
+#ulilife-preview .ul-study-settings {margin-block:12px}
+#ulilife-preview .ul-study-settings summary {cursor:pointer}
+#ulilife-preview .ul-switch {display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+#ulilife-preview button {font:inherit;cursor:inherit;min-height:44px;border:1px solid var(--ul-line);border-radius:12px;padding:10px 14px;background:var(--ul-paper);color:var(--ul-text)}
+#ulilife-preview .ul-switch button {flex:1}
+#ulilife-preview .ul-app-nav {display:flex;gap:8px;padding:12px 18px;background:var(--ul-paper);border-bottom:1px solid var(--ul-line)}
+#ulilife-preview .ul-app-nav button {flex:1;min-width:0;font-size:14px}
+#ulilife-preview .ul-app-nav [aria-pressed=true] {background:var(--ul-primary);color:var(--ul-on);border-color:var(--ul-primary)}
+#ulilife-preview button:disabled {opacity:.65;cursor:default}
+#ulilife-preview .ul-meeting {margin-top:18px}
+#ulilife-preview .ul-schedule-heading {margin:24px 0 12px;line-height:1.5}
+#ulilife-preview .ul-past-meetings {margin-top:24px;border-top:1px solid var(--ul-line);padding-top:12px}
+#ulilife-preview .ul-past-meetings summary {min-height:44px;padding:12px 0;color:var(--ul-text);font-size:14px;cursor:pointer}
+#ulilife-preview .ul-past-meetings summary:focus-visible {outline:3px solid var(--ul-green);outline-offset:3px}
+#ulilife-preview .ul-switch [aria-pressed=true],#ulilife-preview .ul-primary {background:var(--ul-primary);color:var(--ul-on);border-color:var(--ul-primary)}
+#ulilife-preview .ul-phone {background:var(--ul-bg);color:var(--ul-text);border:1px solid var(--ul-line);border-radius:var(--ul-radius);overflow:hidden}
+#ulilife-preview header {padding:22px 20px 18px;border-bottom:1px solid var(--ul-header);background:var(--ul-header);color:var(--ul-on)}
+#ulilife-preview .ul-logo {display:flex;align-items:center;justify-content:center;width:100%;height:60px;padding:8px 10px;margin:0;background:var(--ul-header);border-radius:12px}
+#ulilife-preview .ul-logo img {display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+#ulilife-preview .ul-brand {margin-bottom:0;background:var(--ul-bg)}
+#ulilife-preview .ul-wordmark {display:inline-flex;align-items:center;justify-content:center;flex:1;height:28px;border:1.5px solid currentColor;border-radius:999px;font-size:22px;font-weight:600;line-height:1;letter-spacing:-.6px;padding:0 7px;}
+#ulilife-preview .ul-owner {margin-top:6px;font-size:12px;color:var(--ul-muted)}
+#ulilife-preview main {padding:22px 18px}
+#ulilife-preview h2 {font-size:26px;margin:7px 0 6px;letter-spacing:-1px}
+#ulilife-preview h3 {font-size:16px;margin:0 0 16px}
+#ulilife-preview .ul-kicker {font-size:12px;color:var(--ul-green)}
+#ulilife-preview .ul-sub {font-size:12px;color:var(--ul-muted);margin:0 0 18px;line-height:1.6}
+#ulilife-preview label {display:block;font-size:12px;color:var(--ul-muted);margin-bottom:14px}
+#ulilife-preview input,#ulilife-preview select,#ulilife-preview textarea {display:block;width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ul-text);background:var(--ul-paper);border:1px solid var(--ul-line);padding:12px;border-radius:10px;margin-top:6px}
+#ulilife-preview input::placeholder,#ulilife-preview textarea::placeholder {color:var(--ul-muted);opacity:1}
+#ulilife-preview textarea {resize:vertical}
+#ulilife-preview .ul-search {position:relative;margin-top:22px}
+#ulilife-preview .ul-search i,#ulilife-preview .ul-search svg {position:absolute;left:12px;top:15px;width:18px;height:18px}
+#ulilife-preview .ul-search input {padding-left:40px;font-size:14px;min-height:48px}
+#ulilife-preview .ul-filters {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ulilife-preview .ul-listhead {display:flex;justify-content:space-between;font-size:12px;color:var(--ul-muted);margin:10px 0 14px}
+#ulilife-preview .ul-item {background:var(--ul-paper);padding:16px;margin-bottom:12px;border-radius:var(--ul-radius);border:1px solid var(--ul-line)}
+#ulilife-preview .ul-item h3 {margin:8px 0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+#ulilife-preview .ul-case-browser {display:grid;gap:12px;margin:18px 0;}
+#ulilife-preview .ul-category-filter {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+#ulilife-preview .ul-category-filter button {min-width:0;min-height:44px;padding:8px 10px;font-size:14px;line-height:1.35;overflow-wrap:anywhere;}
+#ulilife-preview .ul-case-groups button {font-weight:700;}
+#ulilife-preview .ul-case-shortcuts button {background:var(--ul-soft);border-color:var(--ul-line);color:var(--ul-text);}
+#ulilife-preview .ul-case-details {padding:10px 0 0;border-top:1px solid var(--ul-line);}
+#ulilife-preview .ul-category-filter [aria-pressed="true"] {background:var(--ul-primary-hover);border-color:var(--ul-primary-hover);color:var(--ul-on);}
+#ulilife-preview .ul-category-filter [aria-pressed="false"]:hover {background:var(--ul-soft);}
+#ulilife-preview .ul-case-summary {font-size:14px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere;}
+#ulilife-preview .ul-case-photo {margin:12px 0 18px;}
+#ulilife-preview .ul-case-photo img {display:block;width:100%;height:auto;border-radius:10px;}
+#ulilife-preview .ul-case-photo figcaption {margin:8px 0;font-size:12px;line-height:1.6;color:var(--ul-muted);}
+#ulilife-preview .ul-case-photo a {display:inline-block;padding:8px 0;color:var(--ul-primary);font-size:14px;}
+#ulilife-preview .ul-meta {font-size:12px;color:var(--ul-muted);line-height:1.6;overflow-wrap:anywhere}
+#ulilife-preview .ul-tag {font-size:11px;display:inline-block;background:var(--ul-orange);padding:4px 7px;border-radius:6px;color:var(--ul-orange-ink)}
+#ulilife-preview .ul-item button {width:100%;margin-top:14px;text-align:center;background:var(--ul-primary);color:var(--ul-on);border-color:var(--ul-primary)}
+#ulilife-preview .ul-admin-note {padding:10px 12px;background:var(--ul-soft);font-size:12px;border-radius:10px;margin-bottom:18px}
+#ulilife-preview form {background:var(--ul-paper);border:1px solid var(--ul-line);border-radius:var(--ul-radius);padding:16px;margin-bottom:16px}
+#ulilife-preview .ul-actions {display:flex;gap:8px;flex-wrap:wrap}
+#ulilife-preview .ul-actions button {flex:1}
+#ulilife-preview #ul-notice {font-size:13px;line-height:1.6;margin-bottom:16px;color:var(--ul-green)}
+#ulilife-preview #ul-detail {border-top:1px solid var(--ul-line);padding-top:20px;margin-top:24px;overflow-wrap:anywhere}
+#ulilife-preview #ul-detail p {font-size:14px;line-height:1.7}
+#ulilife-preview footer {display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:16px 18px;background:var(--ul-paper);border-top:1px solid var(--ul-line);font-size:11px;color:var(--ul-muted)}
+#ulilife-preview .ul-vector-mark {display:inline-block;width:22px;height:22px;flex:0 0 22px;background-color:var(--ul-primary);mask-image:url("./mark.svg");mask-size:contain;mask-repeat:no-repeat;mask-position:center;}
+#ulilife-preview .ul-brand-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px;}
+#ulilife-preview .ul-brand-group {min-width:0;}
+#ulilife-preview .ul-brand-caption {display:flex;flex-direction:column;justify-content:center;min-height:44px;margin-top:8px;text-align:center;font-size:12px;font-weight:600;line-height:1.5;letter-spacing:.2px;color:var(--ul-muted);}
+
+#ulilife-preview #ul-inquiry-panel {padding:16px;background:var(--ul-soft);border-radius:12px;margin-bottom:16px;}
+#ulilife-preview #ul-inquiry-panel p {font-size:13px;line-height:1.6;}
+#ulilife-preview #ul-inquiry-panel button {width:100%;}
+#ulilife-preview .ul-kakao-link {display:block;padding:12px 14px;text-align:center;text-decoration:none;min-height:44px;border-radius:12px;background:var(--ul-primary);color:var(--ul-on);font-size:14px;}
+#ulilife-preview .ul-item > .ul-kakao-link {margin-top:12px;font:inherit;}
+#ulilife-preview footer button {padding:4px 8px;font-size:12px;min-height:36px;}
+#ulilife-preview .ul-app-nav {flex-wrap:wrap;}
+#ulilife-preview .ul-app-nav button {flex:1 1 calc((100% - 24px)/4);min-width:0;padding:10px 6px;font-size:13px;line-height:1.4;}
+#ulilife-preview .ul-auth-error {color:#8c2525;}
+#ulilife-preview .ul-google-login {width:100%;min-height:44px;background:#fff;color:#1f1f1f;border:1px solid #747775;margin:0 0 12px;font-weight:600;}
+#ulilife-preview .ul-policy-link {margin:0;padding:10px 18px;text-align:center;font-size:12px;}
+#ulilife-preview .ul-policy-link a {color:var(--ul-muted);}
+#ulilife-preview input:disabled {opacity:.6;}
+#ulilife-preview .ul-home-lead {font-size:15px;margin:0 0 8px;line-height:1.6;}
+#ulilife-preview .ul-home-intro {font-size:14px;line-height:1.7;margin:0 0 22px;font-weight:600;}
+#ulilife-preview .ul-start-guide {margin:0 0 24px;padding:0 0 24px;border-bottom:1px solid var(--ul-line)}
+#ulilife-preview .ul-start-guide h2 {font-size:18px;letter-spacing:0;line-height:1.5;margin:0 0 8px}
+#ulilife-preview .ul-start-guide p {font-size:14px;line-height:1.7;margin:0 0 14px;word-break:keep-all;overflow-wrap:anywhere}
+#ulilife-preview .ul-start-guide button {width:100%;font-size:14px;font-weight:600}
+#ulilife-preview .ul-material-inquiry {margin-top:24px;padding-top:18px;border-top:1px solid var(--ul-line)}
+#ulilife-preview .ul-material-inquiry .ul-kakao-link {font-size:14px;font-weight:600}
+#ulilife-preview .ul-start-guide button:focus-visible,#ulilife-preview .ul-kakao-link:focus-visible {outline:3px solid var(--ul-green);outline-offset:3px}
+#ulilife-preview .ul-home-cards {display:grid;gap:10px;}
+#ulilife-preview .ul-home-card {display:grid;grid-template-columns:28px minmax(0,1fr) 10px;gap:10px;align-items:center;width:100%;padding:16px 12px;border-radius:14px;background:var(--ul-paper);color:var(--ul-text);border:1px solid var(--ul-line);text-align:left;text-decoration:none;}
+#ulilife-preview .ul-home-card strong {display:block;font-size:15px;line-height:1.5;}
+#ulilife-preview .ul-home-icon {font-size:23px;}
+#ulilife-preview .ul-home-description {display:block;font-size:13px;line-height:1.65;margin-top:5px;color:var(--ul-muted);word-break:keep-all;overflow-wrap:anywhere;}
+#ulilife-preview .ul-home-flow {font-size:14px;line-height:1.8;font-weight:600;margin:24px 0 12px;text-align:center;text-wrap:balance;}
+#ulilife-preview .ul-home-signature {font-size:13px;text-align:center;margin:0 0 16px;color:var(--ul-muted);}
+#ulilife-preview .ul-home-cta {font-weight:700;}
+#ulilife-preview .ul-home-card:focus-visible,#ulilife-preview .ul-home-cta:focus-visible {outline:3px solid var(--ul-green);outline-offset:3px;}
+/* Shared brand roles; preserve layout and behavior. */
+html,body {margin:0;background:#F4F7F8}
+#ulilife-preview :is(h1,h2,h3,h4) {color:var(--ul-text)}
+#ulilife-preview :is(button,a,input,select,textarea):focus-visible {outline:3px solid var(--ul-primary);outline-offset:3px}
+#ulilife-preview :is(input,textarea) {caret-color:var(--ul-primary);accent-color:var(--ul-primary)}
+#ulilife-preview ::selection {background:var(--ul-primary);color:var(--ul-on)}
+#ulilife-preview {scrollbar-color:var(--ul-primary) var(--ul-bg)}
+#ulilife-preview :is(.ul-primary,.ul-kakao-link,.ul-item button,.ul-app-nav [aria-pressed=true],.ul-category-filter [aria-pressed=true]):hover:not(:disabled) {background:var(--ul-primary-hover);border-color:var(--ul-primary-hover)}
+#ulilife-preview header :is(button,.ul-kakao-link):focus-visible {outline-color:var(--ul-on)}
+</style>
+
+<link rel="stylesheet" href="./nexus/olylife.css?v=5d61c9921de5">
+<link rel="stylesheet" href="./nexus/partners.css?v=5d61c9921de5">
+<style>#na-gate,#na-roster,#na-roster * {box-sizing:border-box}
+#na-gate[hidden],#na-gate [hidden],#na-roster [hidden]{display:none!important}
+#na-gate,#na-roster,#na-manage{font-family:Pretendard,"Malgun Gothic",sans-serif;color:#102e43;word-break:keep-all;overflow-wrap:anywhere;line-height:1.6}
+#na-gate {display:grid;min-height:100svh;place-items:center;background:#f7f8f6;padding:18px}
+#na-gate main{box-sizing:border-box;width:min(100%,430px);background:white;border:1px solid #dce5e4;border-radius:20px;padding:clamp(22px,6vw,38px);box-shadow:0 12px 48px #15364208}
+#na-gate .na-brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:760;color:#086e6b}
+#na-gate .na-label{margin:36px 0 5px;color:#086e6b;font-weight:670;font-size:14px}
+#na-gate h1{font-size:29px;line-height:1.25;margin:0 0 13px;letter-spacing:-.04em}
+#na-gate p{margin:6px 0;color:#415d6b;font-size:16px}
+#na-gate #na-email{color:#0a6460;font-weight:650}
+#na-gate .na-actions,#na-gate form{display:grid;gap:10px;margin-top:22px}
+#na-gate button,#na-roster button,#na-manage button{cursor:pointer;font:inherit;font-weight:650;color:#fff;background:#086e6b;padding:10px 14px;border:1px solid transparent;border-radius:10px;min-height:43px}
+#na-gate button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px}
+#na-gate button:disabled,#na-roster button:disabled{opacity:.55;cursor:wait}
+#na-gate #na-google,#na-gate #na-exit,#na-roster .na-quiet {background:#fff;color:#123448;border:1px solid #c3d5d8}
+#na-gate #na-google{line-height:1.5;border-color:#839ea8}
+#na-gate #na-apply:not([hidden]) + #na-check{background:#fff;border:1px solid #9db5ba;color:#08635f}
+#na-personal{display:block;font-weight:550;font-size:14px;color:#08635f}
+#na-gate #na-once{min-height:44px;padding:7px 10px;background:transparent;color:#395864;font-size:15px;font-weight:550;text-decoration:underline;text-underline-offset:4px}
+#na-gate :is(#na-google,#na-once):hover{background:#edf7f5}
+#na-gate button:focus-visible{outline:3px solid #086e6b;outline-offset:3px}
+#na-admin label,#na-invite label{font-weight:620;font-size:15px}
+#na-admin input,#na-invite input{margin-top:5px;background:white;color:#102e43;font-size:16px;min-height:46px}
+#na-admin input:focus-visible,#na-invite input:focus-visible{outline:2px solid #086e6b;outline-offset:2px}
+#na-invite{margin-top:18px}
+#na-names-hint{display:block;margin-top:6px;font-size:14px;color:#526a78}
+#na-invite span{font-weight:450;color:#526a78}
+#na-gate #na-member-link{display:block;color:#08635f;font-weight:670;padding:12px 0;text-align:center}
+#na-roster .na-identity{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+#na-roster .na-identity span{display:inline-block;font-size:14px;color:#075854;background:#e3f5ef;border-radius:8px;padding:3px 8px;max-width:100%;unicode-bidi:isolate}
+#na-gate:has(#na-admin:not([hidden])) .na-label{margin-top:20px}
+#na-gate input{box-sizing:border-box;display:block;padding:10px;width:100%;font:inherit;border-radius:9px;border:1px solid #bfd2d6}
+#na-remember{margin:18px 0 0}
+#na-remember label{display:flex;align-items:center;gap:9px;min-height:34px;font-weight:650;cursor:pointer}
+#na-gate #na-keep{width:19px;height:19px;margin:0;padding:0;accent-color:#086e6b}
+#na-remember small{display:block;margin-left:28px;font-size:14px;color:#526a78}
+#na-gate footer{margin-top:22px;font-size:14px}
+#na-gate footer a{color:#48626f}
+#na-gate [role=status]{white-space:pre-line}
+#na-manage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(720px,calc(100% - 28px));margin:12px auto 4px;gap:9px}
+#na-manage button{position:relative;text-align:left;background:#f2f7f8;border-color:#d0e0e2;color:#17394c;border-radius:13px;padding:11px 14px;line-height:1.35}
+#na-manage button.na-pending{color:white;background:#086e6b;border-color:#086e6b}
+#na-manage span{display:block;font-size:clamp(13px,3.85vw,16px);letter-spacing:-.03em}
+#na-manage strong{display:block;margin-top:4px;font-size:21px;font-weight:750;font-variant-numeric:tabular-nums}
+#na-manage button::after{content:"";position:absolute;right:16px;bottom:21px;width:8px;height:8px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
+#na-manage button:hover{border-color:#086e6b;box-shadow:0 2px 5px #102b3a1c}
+#na-manage button:focus-visible{outline:3px solid #087d79;outline-offset:3px}
+@media(max-width:360px){#na-manage{width:calc(100% - 20px);gap:6px}#na-manage button{padding:10px 8px}}
+#na-roster{width:min(94vw,610px);max-height:85svh;border:0;border-radius:20px;padding:24px;overflow:auto}
+#na-roster::backdrop{background:#071e2d8a}
+#na-roster h2{margin:0;font-size:23px}
+#na-roster .na-scopes{display:grid;grid-template-columns:1fr 1.5fr;gap:6px;margin-top:16px}
+#na-roster .na-scopes button{padding-inline:5px}
+#na-roster .na-scopes [aria-pressed=false]{background:#fff;color:#244252;border-color:#bcd5d6}
+#na-roster header,#na-roster .na-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#na-roster header{justify-content:space-between}
+#na-roster article{border-top:1px solid #dde7e8;padding:16px 0;overflow-wrap:anywhere}
+#na-roster p{color:#48626f;margin:6px 0 14px;font-size:15px}
+#na-roster .na-state{color:#08635f;font-weight:680}
+#na-roster .na-danger{background:#fff;color:#a33026;border-color:#efc5c1}
+#na-roster button{font-size:15px}
+#ulilife-preview .nx-film-load{padding:2rem;text-align:center;color:#08635f}
+
+#na-pledge blockquote,#sm-document blockquote{margin:14px 0 16px;border-left:4px solid #087a72;padding:12px 15px;background:#edf7f5;color:#113946;font-size:16px;line-height:1.65;font-weight:600}
+#na-pledge p{font-size:14px;color:#435f6c}
+#na-gate #na-pledge .na-confirm{display:flex;align-items:center;gap:10px;margin:16px 0}
+#na-gate #na-pledge input[type=checkbox]{accent-color:#087a72;width:20px;height:20px;min-height:20px;margin:0;padding:0;flex-shrink:0}
+#na-gate #na-pledge button{width:100%}
+#na-roster article>small{display:block}
+#na-roster .sm-receipt-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}
+#na-roster .sm-receipt-actions button{font-size:14px;min-height:40px;padding:7px 12px}
+#na-roster .sm-receipt-actions button+button{background:white;border:1px solid #9abfbc;color:#086763}
+#sm-document{--ul-primary:#08786e;--ul-text:#102e43;--ul-muted:#4a6473;--ul-line:#d0e2e1;line-height:1.6}
+#sm-document button{color:#102e43;background:white;border:0;border-radius:9px;padding:8px 14px;font-weight:650;cursor:pointer}
+#sm-document #sm-save{margin-top:18px;background:#086763;color:white;width:100%;min-height:44px}
+body #sm-document {
+  width:min(92vw,540px);max-height:90dvh;border:none;border-radius:16px;overflow:auto;overscroll-behavior:contain;
+  padding:0;margin:auto;color:var(--ul-text);font:inherit;background:white;text-align:left;box-shadow:0 16px 72px #061c3250
+}
+body #sm-document::backdrop {background:#071f32a6}
+body #sm-document .sm-doc-nav {
+  position:sticky;top:0;background:#102b3a;color:white;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;padding:10px 18px;font-size:14px
+}
+body #sm-document .sm-paper {padding:clamp(16px,4vw,26px)}
+body #sm-document h2 {font-size:23px}
+body #sm-record blockquote {margin:14px 0 8px}
+body #sm-record p {margin:0;font-size:15px;color:var(--ul-primary)}
+body #sm-record dl {display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:18px 0;padding:16px 0;border-block:1px solid var(--ul-line);font-size:15px}
+body #sm-record dt {font-size:14px;color:var(--ul-muted)}
+body #sm-record dd {margin:0;font-weight:600;overflow-wrap:anywhere}
+body #sm-record b {color:var(--ul-primary);font-size:14px}
+body #sm-record code {display:block;font-size:13px;line-height:1.5;word-break:break-all;margin:5px 0}
+body #sm-record small {display:block;color:var(--ul-muted);line-height:1.55;font-size:13px}
+
+#na-roster .hn-history{display:block;margin:10px 0 12px;min-width:0}
+#na-roster .hn-history button{min-height:40px;padding:7px 13px;background:white;color:#086763;border:1px solid #9abfbc;border-radius:10px;font-size:14px}
+#na-roster .hn-history div:not([hidden]){display:block;background:#f1f7f7;padding:12px;border-radius:10px;margin-top:8px;max-height:246px;overflow:auto;color:#112f3d;text-align:left}
+#na-roster .hn-history small,#na-roster .hn-history b,#na-roster .hn-history div time{display:block;font-size:14px;line-height:1.55;overflow-wrap:anywhere;white-space:normal}
+#na-roster .hn-history div time{color:#49646d;font-variant-numeric:tabular-nums}
+#na-roster .hn-history b{margin-top:10px}
+#na-roster .hn-history [hidden]{display:none!important}
+</style></head><body><section id="na-gate" lang="ko">
+  <main>
+    <div class="na-brand"><img src="./hana-nexus-mark.png" width="38" height="38" alt=""> HANA NEXUS</div>
+    <p class="na-label">OLYLIFE · 팀원 전용</p>
+    <h1>팀원 확인</h1>
+    <p id="na-email" hidden></p>
+    <p id="na-status" role="status">이용 권한을 확인하고 있습니다.</p>
+    <form id="na-admin" method="post" hidden>
+      <label>관리자 이메일<input type="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>비밀번호<input type="password" name="password" autocomplete="current-password" required></label>
+    </form>
+    <div id="na-invite" hidden>
+      <label for="na-referrer">소개자 이름과 본인 이름</label>
+      <input id="na-referrer" type="text" maxlength="81" autocomplete="off" placeholder="홍길동 성춘향" aria-describedby="na-names-hint">
+      <small id="na-names-hint">처음 신청할 때 두 이름 사이를 한 칸 띄워 주세요.</small>
+    </div>
+    <div id="na-remember" hidden>
+      <label><input type="checkbox" id="na-keep">이 기기에서 로그인 유지</label>
+      <small>개인 기기에서만 선택해 주세요.</small>
+    </div>
+    <form id="na-pledge" hidden>
+      <blockquote>본인은 이 자료를 개인 학습 목적으로만 사용하겠습니다. 허락 없이 자료를 복제하거나 재배포하지 않으며, 자료와 화면을 이용해 유사한 앱이나 웹사이트를 만들지 않겠습니다.</blockquote>
+      <label for="na-signer">본인 이름</label>
+      <input id="na-signer" name="signer" maxlength="40" autocomplete="name" required>
+      <p>이름, Google 계정, 서약 문구와 동의 시각을 기록합니다. 영상에는 이름과 이메일 일부가 표시됩니다. 관리자는 서약서와 최근 90일간의 자료별 열람 시각을 확인할 수 있습니다.</p>
+      <label class="na-confirm"><input name="accepted" type="checkbox" required> <span>위 내용을 읽고 동의합니다.</span></label>
+      <button type="submit">동의하고 앱 열기</button>
+    </form>
+    <div class="na-actions">
+      <button type="submit" id="na-login" form="na-admin" hidden>관리자 로그인</button>
+      <button type="button" id="na-google" aria-describedby="na-status" hidden>
+        <img src="./google-signin.svg" alt="" width="20" height="20">
+        <span>Google 계정으로 계속하기<small id="na-personal" hidden>내 기기에서 로그인 유지</small></span>
+      </button>
+      <button type="button" id="na-once" hidden>이번만 로그인 (공용 기기)</button>
+      <button type="button" id="na-apply" hidden>팀원 승인 신청</button>
+      <button type="button" id="na-check" hidden>승인 상태 확인</button>
+      <button type="button" id="na-retry" hidden>다시 시도</button>
+      <button type="button" id="na-exit" hidden>로그아웃</button>
+    </div>
+    <a id="na-member-link" href="./?app=1&amp;v=20261222-odc" hidden>팀원이신가요? 팀원 앱 열기 →</a>
+    <footer><a href="./privacy.html">개인정보 안내</a></footer>
+  </main>
+</section>
+<dialog id="sm-document" aria-labelledby="sm-title">
+      <div class="sm-doc-nav"><b>HANA NEXUS</b><button id="sm-close" type="button" autofocus>닫기</button></div>
+      <div class="sm-paper">
+        <h2 id="sm-title">개인 학습 전자서약서</h2>
+        <div id="sm-record"></div>
+        <p id="sm-doc-error" role="alert" hidden></p>
+        <button id="sm-save" type="button">PDF 저장</button>
+      </div>
+    </dialog>
+<div id="na-content"></div>
+<noscript>팀원 확인을 위해 자바스크립트를 켜 주세요.</noscript>
+<template id="app-entry"><script src="./cloud.js?v=569067cd3c0b"></script><script src="./app.js?v=8241e5576cda"></script></template><script>if(!document.documentElement.hidden){for(const entry of document.getElementById("app-entry").content.querySelectorAll("script")){const script=document.createElement("script");script.async=false;script.src=entry.src;document.body.append(script);}}</script></body></html>
