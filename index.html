@@ -202,15 +202,19 @@ html,body {margin:0;background:#F4F7F8}
 #na-gate #na-email{color:#0a6460;font-weight:650}
 #na-gate .na-actions,#na-gate form{display:grid;gap:10px;margin-top:22px}
 #na-gate button,#na-roster button,#na-manage button{cursor:pointer;font:inherit;font-weight:650;color:#fff;background:#086e6b;padding:10px 14px;border:1px solid transparent;border-radius:10px;min-height:43px}
+#na-gate :is(#na-check,#na-apply),#na-roster button{background:#145aa6}
 #na-gate button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px}
 #na-gate button:disabled,#na-roster button:disabled{opacity:.55;cursor:wait}
 #na-gate #na-google,#na-gate #na-exit,#na-roster .na-quiet {background:#fff;color:#123448;border:1px solid #c3d5d8}
 #na-gate #na-google{line-height:1.5;border-color:#839ea8}
-#na-gate #na-apply:not([hidden]) + #na-check{background:#fff;border:1px solid #9db5ba;color:#08635f}
+#na-gate #na-apply:not([hidden]) + #na-check{background:#fff;border:1px solid #9bbbdc;color:#0c448a}
+#na-gate:has(:is(#na-check,#na-apply):not([hidden])){background:#f5f8fd}
+#na-gate:has(:is(#na-check,#na-apply):not([hidden])) :is(.na-label,#na-email,.na-brand){color:#0c448a}
 #na-personal{display:block;font-weight:550;font-size:14px;color:#08635f}
 #na-gate #na-once{min-height:44px;padding:7px 10px;background:transparent;color:#395864;font-size:15px;font-weight:550;text-decoration:underline;text-underline-offset:4px}
 #na-gate :is(#na-google,#na-once):hover{background:#edf7f5}
 #na-gate button:focus-visible{outline:3px solid #086e6b;outline-offset:3px}
+#na-gate :is(#na-check,#na-apply):focus-visible,#na-roster button:focus-visible{outline:3px solid #145aa6;outline-offset:3px}
 #na-admin label,#na-invite label{font-weight:620;font-size:15px}
 #na-admin input,#na-invite input{margin-top:5px;background:white;color:#102e43;font-size:16px;min-height:46px}
 #na-admin input:focus-visible,#na-invite input:focus-visible{outline:2px solid #086e6b;outline-offset:2px}
@@ -219,7 +223,7 @@ html,body {margin:0;background:#F4F7F8}
 #na-invite span{font-weight:450;color:#526a78}
 #na-gate #na-member-link{display:block;color:#08635f;font-weight:670;padding:12px 0;text-align:center}
 #na-roster .na-identity{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-#na-roster .na-identity span{display:inline-block;font-size:14px;color:#075854;background:#e3f5ef;border-radius:8px;padding:3px 8px;max-width:100%;unicode-bidi:isolate}
+#na-roster .na-identity span{display:inline-block;font-size:14px;color:#0c448a;background:#e8f2ff;border-radius:8px;padding:3px 8px;max-width:100%;unicode-bidi:isolate}
 #na-gate:has(#na-admin:not([hidden])) .na-label{margin-top:20px}
 #na-gate input{box-sizing:border-box;display:block;padding:10px;width:100%;font:inherit;border-radius:9px;border:1px solid #bfd2d6}
 #na-remember{margin:18px 0 0}
@@ -230,25 +234,25 @@ html,body {margin:0;background:#F4F7F8}
 #na-gate footer a{color:#48626f}
 #na-gate [role=status]{white-space:pre-line}
 #na-manage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(720px,calc(100% - 28px));margin:12px auto 4px;gap:9px}
-#na-manage button{position:relative;text-align:left;background:#f2f7f8;border-color:#d0e0e2;color:#17394c;border-radius:13px;padding:11px 14px;line-height:1.35}
-#na-manage button.na-pending{color:white;background:#086e6b;border-color:#086e6b}
+#na-manage button{position:relative;text-align:left;background:#e8f2ff;border-color:#cddded;color:#0c448a;border-radius:13px;padding:11px 14px;line-height:1.35}
+#na-manage button.na-pending{color:white;background:#145aa6;border-color:#145aa6}
 #na-manage span{display:block;font-size:clamp(13px,3.85vw,16px);letter-spacing:-.03em}
 #na-manage strong{display:block;margin-top:4px;font-size:21px;font-weight:750;font-variant-numeric:tabular-nums}
 #na-manage button::after{content:"";position:absolute;right:16px;bottom:21px;width:8px;height:8px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
-#na-manage button:hover{border-color:#086e6b;box-shadow:0 2px 5px #102b3a1c}
-#na-manage button:focus-visible{outline:3px solid #087d79;outline-offset:3px}
+#na-manage button:hover{border-color:#145aa6;box-shadow:0 2px 5px #102b3a1c}
+#na-manage button:focus-visible{outline:3px solid #145aa6;outline-offset:3px}
 @media(max-width:360px){#na-manage{width:calc(100% - 20px);gap:6px}#na-manage button{padding:10px 8px}}
 #na-roster{width:min(94vw,610px);max-height:85svh;border:0;border-radius:20px;padding:24px;overflow:auto}
 #na-roster::backdrop{background:#071e2d8a}
 #na-roster h2{margin:0;font-size:23px}
 #na-roster .na-scopes{display:grid;grid-template-columns:1fr 1.5fr;gap:6px;margin-top:16px}
 #na-roster .na-scopes button{padding-inline:5px}
-#na-roster .na-scopes [aria-pressed=false]{background:#fff;color:#244252;border-color:#bcd5d6}
+#na-roster .na-scopes [aria-pressed=false]{background:#fff;color:#244252;border-color:#cddded}
 #na-roster header,#na-roster .na-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #na-roster header{justify-content:space-between}
-#na-roster article{border-top:1px solid #dde7e8;padding:16px 0;overflow-wrap:anywhere}
+#na-roster article{border-top:1px solid #cddded;padding:16px 0;overflow-wrap:anywhere}
 #na-roster p{color:#48626f;margin:6px 0 14px;font-size:15px}
-#na-roster .na-state{color:#08635f;font-weight:680}
+#na-roster .na-state{color:#0c448a;font-weight:680}
 #na-roster .na-danger{background:#fff;color:#a33026;border-color:#efc5c1}
 #na-roster button{font-size:15px}
 #ulilife-preview .nx-film-load{padding:2rem;text-align:center;color:#08635f}
@@ -261,10 +265,10 @@ html,body {margin:0;background:#F4F7F8}
 #na-roster article>small{display:block}
 #na-roster .sm-receipt-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}
 #na-roster .sm-receipt-actions button{font-size:14px;min-height:40px;padding:7px 12px}
-#na-roster .sm-receipt-actions button+button{background:white;border:1px solid #9abfbc;color:#086763}
-#sm-document{--ul-primary:#08786e;--ul-text:#102e43;--ul-muted:#4a6473;--ul-line:#d0e2e1;line-height:1.6}
+#na-roster .sm-receipt-actions button+button{background:white;border:1px solid #9bbbdc;color:#0c448a}
+#sm-document{--ul-primary:#145aa6;--ul-text:#102e43;--ul-muted:#4a6473;--ul-line:#cddded;line-height:1.6}
 #sm-document button{color:#102e43;background:white;border:0;border-radius:9px;padding:8px 14px;font-weight:650;cursor:pointer}
-#sm-document #sm-save{margin-top:18px;background:#086763;color:white;width:100%;min-height:44px}
+#sm-document #sm-save{margin-top:18px;background:#0c448a;color:white;width:100%;min-height:44px}
 body #sm-document {
   width:min(92vw,540px);max-height:90dvh;border:none;border-radius:16px;overflow:auto;overscroll-behavior:contain;
   padding:0;margin:auto;color:var(--ul-text);font:inherit;background:white;text-align:left;box-shadow:0 16px 72px #061c3250
@@ -286,8 +290,8 @@ body #sm-record code {display:block;font-size:13px;line-height:1.5;word-break:br
 body #sm-record small {display:block;color:var(--ul-muted);line-height:1.55;font-size:13px}
 
 #na-roster .hn-history{display:block;margin:10px 0 12px;min-width:0}
-#na-roster .hn-history button{min-height:40px;padding:7px 13px;background:white;color:#086763;border:1px solid #9abfbc;border-radius:10px;font-size:14px}
-#na-roster .hn-history div:not([hidden]){display:block;background:#f1f7f7;padding:12px;border-radius:10px;margin-top:8px;max-height:246px;overflow:auto;color:#112f3d;text-align:left}
+#na-roster .hn-history button{min-height:40px;padding:7px 13px;background:white;color:#0c448a;border:1px solid #9bbbdc;border-radius:10px;font-size:14px}
+#na-roster .hn-history div:not([hidden]){display:block;background:#f1f6ff;padding:12px;border-radius:10px;margin-top:8px;max-height:246px;overflow:auto;color:#112f3d;text-align:left}
 #na-roster .hn-history small,#na-roster .hn-history b,#na-roster .hn-history div time{display:block;font-size:14px;line-height:1.55;overflow-wrap:anywhere;white-space:normal}
 #na-roster .hn-history div time{color:#49646d;font-variant-numeric:tabular-nums}
 #na-roster .hn-history b{margin-top:10px}
@@ -347,4 +351,4 @@ body #sm-record small {display:block;color:var(--ul-muted);line-height:1.55;font
     </dialog>
 <div id="na-content"></div>
 <noscript>팀원 확인을 위해 자바스크립트를 켜 주세요.</noscript>
-<template id="app-entry"><script src="./cloud.js?v=6a9e2fc8a6f9"></script><script src="./app.js?v=9bf40b733745"></script></template><script>if(!document.documentElement.hidden){for(const entry of document.getElementById("app-entry").content.querySelectorAll("script")){const script=document.createElement("script");script.async=false;script.src=entry.src;document.body.append(script);}}</script></body></html>
+<template id="app-entry"><script src="./cloud.js?v=6a9e2fc8a6f9"></script><script src="./app.js?v=6f74d63067ed"></script></template><script>if(!document.documentElement.hidden){for(const entry of document.getElementById("app-entry").content.querySelectorAll("script")){const script=document.createElement("script");script.async=false;script.src=entry.src;document.body.append(script);}}</script></body></html>
