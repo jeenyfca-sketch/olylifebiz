@@ -9,15 +9,15 @@
 <meta property="og:description" content="제품 소개부터 사업 설명, 연구 논문, 교육 영상, 구글미팅까지 한곳에서 확인하세요.">
 <meta property="og:url" content="https://jeenyfca-sketch.github.io/olylifebiz/install.html">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://jeenyfca-sketch.github.io/olylifebiz/hana-nexus-share.jpg?v=products8">
-<meta property="og:image:secure_url" content="https://jeenyfca-sketch.github.io/olylifebiz/hana-nexus-share.jpg?v=products8">
+<meta property="og:image" content="https://jeenyfca-sketch.github.io/olylifebiz/hana-nexus-share.jpg?v=models8">
+<meta property="og:image:secure_url" content="https://jeenyfca-sketch.github.io/olylifebiz/hana-nexus-share.jpg?v=models8">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="하나 넥서스 앱의 올리라이프 방콕 이벤트 영상과 제품 8종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="하나 넥서스 · NEXUS OlyLife">
 <meta name="twitter:description" content="하나 넥서스의 올리라이프 앱에서 제품과 교육 자료, 구글미팅 일정을 확인하세요.">
-<meta name="twitter:image" content="https://jeenyfca-sketch.github.io/olylifebiz/hana-nexus-share.jpg?v=products8">
+<meta name="twitter:image" content="https://jeenyfca-sketch.github.io/olylifebiz/hana-nexus-share.jpg?v=models8">
 <meta name="twitter:image:alt" content="하나 넥서스 앱의 올리라이프 방콕 이벤트 영상과 제품 8종">
 <meta name="theme-color" content="#102B3A">
 <link rel="stylesheet" href="./subtitle-player.css?v=91cde0208723" data-oly-subtitle-style>
@@ -296,6 +296,13 @@ body #sm-record small {display:block;color:var(--ul-muted);line-height:1.55;font
 #na-roster .hn-history div time{color:#49646d;font-variant-numeric:tabular-nums}
 #na-roster .hn-history b{margin-top:10px}
 #na-roster .hn-history [hidden]{display:none!important}
+
+/* Keep English model names legible in the narrow three-column product grid. */
+#ulilife-preview[data-app] .nx-products .nx-tile{grid-template-rows:auto 1fr}
+#ulilife-preview[data-app] .nx-products .nx-tile>span[translate=no]:last-child{
+  min-width:0;white-space:normal;text-wrap:balance;word-break:keep-all;align-self:center;padding-inline:5px
+}
+#ulilife-preview[data-app] [data-nx=wand] .nx-product-photo img.nx-wand-set{transform:none}
 </style></head><body><section id="na-gate" lang="ko">
   <main>
     <div class="na-brand"><img src="./hana-nexus-mark.png" width="38" height="38" alt=""> HANA NEXUS</div>
@@ -351,4 +358,4 @@ body #sm-record small {display:block;color:var(--ul-muted);line-height:1.55;font
     </dialog>
 <div id="na-content"></div>
 <noscript>팀원 확인을 위해 자바스크립트를 켜 주세요.</noscript>
-<template id="app-entry"><script src="./cloud.js?v=6a9e2fc8a6f9"></script><script src="./app.js?v=6f74d63067ed"></script></template><script>if(!document.documentElement.hidden){for(const entry of document.getElementById("app-entry").content.querySelectorAll("script")){const script=document.createElement("script");script.async=false;script.src=entry.src;document.body.append(script);}}</script></body></html>
+<template id="app-entry"><script src="./cloud.js?v=6a9e2fc8a6f9"></script><script src="./app.js?v=a34e06c026c5"></script></template><script>if(!document.documentElement.hidden){for(const entry of document.getElementById("app-entry").content.querySelectorAll("script")){const script=document.createElement("script");script.async=false;script.src=entry.src;document.body.append(script);}}</script></body></html>
