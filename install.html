@@ -21,17 +21,16 @@
 <meta name="twitter:image:alt" content="하나 넥서스 앱의 올리라이프 방콕 이벤트 영상과 제품 8종">
 <meta name="theme-color" content="#102B3A">
 <link rel="stylesheet" href="./subtitle-player.css?v=91cde0208723" data-oly-subtitle-style>
-<link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="manifest" href="./manifest.webmanifest">
-<script>if(new URLSearchParams(location.search).get('admin')==='1'){
-    document.querySelector('link[rel="manifest"]').href='./admin.webmanifest';
-    document.querySelector('meta[name="apple-mobile-web-app-title"]').content='하나넥서스 관리자';
-  }</script>
-<script>(function recoverTeamLogin() {
+<script>(function recoverTeamLogin(videoFiles) {
   try {
     const url=new URL(location.href), params=url.searchParams, hash=new URLSearchParams(url.hash.slice(1));
+    // A legacy shared link must never load the portal or consume a Story login.
+    const model=params.get('video');
+    if(!params.has('oauth')&&Object.hasOwn(videoFiles,model)){
+      document.documentElement.hidden=true;
+      location.replace(new URL(videoFiles[model],url).href);
+      return;
+    }
     const started=Number(sessionStorage.getItem('hana-team-cases-google-start'));
     const legacy=sessionStorage.getItem('olylink-cases-return')||'';
     const legacyTime=legacy.endsWith(':study')?Number(legacy.split(':')[0]):0;
@@ -63,7 +62,15 @@
     document.documentElement.hidden=true;
     location.replace(target.href);
   } catch { /* Storage may be disabled on an ordinary app visit. */ }
-})()</script><style>
+})({"p90":"video-p90.html","p90plus":"video-p90plus.html","shaken":"video-shaken.html","g1max":"video-g1max.html","c1":"video-c1.html","water":"video-water.html","wand":"video-wand.html","skyline":"video-skyline.html"})</script><link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<script>if(new URLSearchParams(location.search).get('admin')==='1'){
+    document.querySelector('link[rel="manifest"]').href='./admin.webmanifest';
+    document.querySelector('meta[name="apple-mobile-web-app-title"]').content='하나넥서스 관리자';
+  }</script>
+<style>
 #ulilife-preview {padding:20px 0;color-scheme:light;font-family:system-ui,'Malgun Gothic',sans-serif;--ul-bg:#F4F7F8;--ul-paper:#ffffff;--ul-text:#102B3A;--ul-muted:#45606D;--ul-line:#CBD8DD;--ul-primary:#137F7C;--ul-primary-hover:#106C69;--ul-primary-soft:#E4F2F1;--ul-header:#102B3A;--ul-on:#ffffff;--ul-green:var(--ul-primary-hover);--ul-soft:var(--ul-primary-soft);--ul-orange:#F4BF7B;--ul-orange-ink:#66400E;--ul-orange-soft:#FFF0DB;--ul-orange-text:#775022;--ul-radius:18px}
 #ulilife-preview * {box-sizing:border-box}
 #ulilife-preview [hidden] {display:none!important}
@@ -188,8 +195,8 @@ html,body {margin:0;background:#F4F7F8}
 #ulilife-preview header :is(button,.ul-kakao-link):focus-visible {outline-color:var(--ul-on)}
 </style>
 
-<link rel="stylesheet" href="./nexus/olylife.css?v=594eceee6de2">
-<link rel="stylesheet" href="./nexus/partners.css?v=594eceee6de2">
+<link rel="stylesheet" href="./nexus/olylife.css?v=df174ac23615">
+<link rel="stylesheet" href="./nexus/partners.css?v=df174ac23615">
 <style>#na-gate,#na-roster,#na-roster * {box-sizing:border-box}
 #na-gate[hidden],#na-gate [hidden],#na-roster [hidden]{display:none!important}
 #na-gate,#na-roster,#na-manage{font-family:Pretendard,"Malgun Gothic",sans-serif;color:#102e43;word-break:keep-all;overflow-wrap:anywhere;line-height:1.6}
@@ -303,6 +310,21 @@ body #sm-record small {display:block;color:var(--ul-muted);line-height:1.55;font
   min-width:0;white-space:normal;text-wrap:balance;word-break:keep-all;align-self:center;padding-inline:5px
 }
 #ulilife-preview[data-app] [data-nx=wand] .nx-product-photo img.nx-wand-set{transform:none}
+
+html[data-film],html[data-film] body {margin:0; background:#060b10; color-scheme:light}
+html[data-film] #na-gate {background:#f4f8f8;}
+html[data-film] #na-gate * {box-sizing:border-box}
+html[data-film] #na-gate .na-label {font-size:17px;letter-spacing:0;line-height:1.4;color:#087161}
+html[data-film] #na-gate main {box-shadow:0 10px 36px #1228380b}
+#shared-film {position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:0;background:#000;color:white;overflow:hidden;color-scheme:dark;}
+#shared-film video {display:block;width:100%;height:100%;object-fit:contain;min-height:0;min-width:0;max-width:none;max-height:none}
+#shared-film button {position:absolute;z-index:10;padding:0;border:1px solid #ffffff4d;background:#07131dcc;color:#fff;cursor:pointer;font:600 15px/1.4 system-ui,sans-serif}
+#shared-film .film-full {top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));border-radius:50%;width:44px;height:44px;}
+#shared-film .film-full svg {display:block;margin:auto}
+#shared-film .film-retry {border-radius:12px;padding:12px 18px}
+#shared-film button:focus-visible {outline:3px solid white;outline-offset:2px}
+#shared-film [hidden] {display:none!important}
+
 </style></head><body><section id="na-gate" lang="ko">
   <main>
     <div class="na-brand"><img src="./hana-nexus-mark.png" width="38" height="38" alt=""> HANA NEXUS</div>
@@ -358,4 +380,4 @@ body #sm-record small {display:block;color:var(--ul-muted);line-height:1.55;font
     </dialog>
 <div id="na-content"></div>
 <noscript>팀원 확인을 위해 자바스크립트를 켜 주세요.</noscript>
-<template id="app-entry"><script src="./cloud.js?v=6a9e2fc8a6f9"></script><script src="./app.js?v=6c05ef3905e3"></script></template><script>if(!document.documentElement.hidden){for(const entry of document.getElementById("app-entry").content.querySelectorAll("script")){const script=document.createElement("script");script.async=false;script.src=entry.src;document.body.append(script);}}</script></body></html>
+<template id="app-entry"><script src="./cloud.js?v=7766e0e1dabd"></script><script src="./app.js?v=392e38c23ac6"></script></template><script>if(!document.documentElement.hidden){for(const entry of document.getElementById("app-entry").content.querySelectorAll("script")){const script=document.createElement("script");script.async=false;script.src=entry.src;document.body.append(script);}}</script></body></html>
