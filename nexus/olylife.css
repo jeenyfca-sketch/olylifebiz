@@ -415,3 +415,31 @@ body:has(.nr-view[open]) {overflow:hidden}
   #ulilife-preview[data-screen=papers] .nx-workspace {margin-top:8px}
   #ulilife-preview .nr-filters {max-width:680px}
 }
+
+#ulilife-preview[data-app] .nx-video-share:not([hidden]) {display:grid;gap:6px;margin-top:12px;text-align:center}
+#ulilife-preview[data-app] .nx-copy-video {display:flex;justify-content:center;align-items:center;gap:7px;width:100%;min-height:44px;padding:10px 12px;border:1px solid #ebd33e;background:#fee500;color:#302421;font-size:16px;font-weight:700;border-radius:12px;line-height:1.25}
+#ulilife-preview[data-app] .nx-copy-video svg {flex:none;width:20px;height:20px}
+#ulilife-preview[data-app] .nx-copy-video:active {background:#f5d900}
+#ulilife-preview[data-app] .nx-video-share small {font-size:13px;color:var(--ul-muted);line-height:1.5}
+#ulilife-preview[data-app] .nx-video-share input {min-width:0;width:100%;font-size:16px;user-select:text}
+
+#ulilife-preview .nr .nr-title {font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit;text-align:left;border:0;background:none;padding:0;min-height:0;cursor:pointer}
+#ulilife-preview .nr .nr-title:hover {text-decoration:underline}
+#ulilife-preview .nr .nr-metrics {display:grid;gap:1px;line-height:1.35;background:#275262;color:#fff;text-align:start}
+#ulilife-preview .nr .nr-metrics > span {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;text-align:start;gap:4px 10px;background:#102d3f;padding:13px 15px;line-height:1.4;color:#fff}
+#ulilife-preview .nr .nr-metrics strong {color:#75e4df;font-size:clamp(17px,4.7vw,22px);font-variant-numeric:tabular-nums}
+#ulilife-preview .nr:not(:lang(ko)) .nr-stage:not(.nr-large){display:block}
+#ulilife-preview .nr:not(:lang(ko)) .nr-stage:not(.nr-large) img {height:auto;max-width:850px;margin:0 auto}
+#ulilife-preview .nr-large .nr-translation {display:none}
+#ulilife-preview .nr-translation {max-width:850px;margin:auto;padding:20px 16px 8px;line-height:1.55;font-size:15px;color:#b6dae4}
+#ulilife-preview .nr-translation p {font-size:clamp(17px,4.6vw,21px);line-height:1.52;color:white;margin:12px 0 16px}
+#ulilife-preview .nr-translation a {color:#81f4e5}
+#ulilife-preview .nr:not(:lang(ko)) :is(.nr-toolbar,.nr-caption) {gap:4px;padding-inline:6px;overflow-wrap:anywhere}
+#ulilife-preview .nr:not(:lang(ko)) .nr-toolbar {flex-wrap:wrap}
+#ulilife-preview .nr:not(:lang(ko)) .nr-toolbar button {min-width:0;font-size:14px;padding:8px}
+#ulilife-preview .nr:not(:lang(ko)) .nr-caption {max-height:25dvh;overflow:auto}
+@media(max-width:560px){
+  #ulilife-preview .nr:not(:lang(ko)) .nr-filters {grid-template-columns:1fr}
+  #ulilife-preview .nr:not(:lang(ko)) .nr-filters :is(input,select){width:100%}
+  #ulilife-preview:is(:lang(de),:lang(hi),:lang(es)) :is(.nx-tile,.nx-visual,.nx-instructions){overflow-wrap:anywhere;hyphens:auto}
+}
