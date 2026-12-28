@@ -476,6 +476,10 @@ body:has(.nr-view[open]) {overflow:hidden}
 #ulilife-preview[data-app] .nx-focus summary {cursor:pointer;padding:13px 0;font-weight:670}
 #ulilife-preview[data-app] .nx-reading {display:flex;gap:4px 14px;flex-wrap:wrap;font-size:14px}
 #ulilife-preview[data-app] .nx-reading a {display:flex;align-items:center;gap:4px;min-height:42px}
+#ulilife-preview[data-app] .nx-ko-guides button {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;width:100%;height:auto;min-height:48px;padding:12px 14px;margin-top:8px;background:#e6f5ef;color:#075c51;border:1px solid #beddd4;border-radius:12px;font:inherit;font-weight:650;font-size:15px;line-height:1.5;text-align:left;cursor:pointer;word-break:keep-all}
+#ulilife-preview[data-app] .nx-ko-guides button span {white-space:nowrap;font-size:13px}
+#ulilife-preview[data-app] .nx-ko-guides button:hover {background:#d5eee5}
+#ulilife-preview[data-app] .nx-ko-guides [role=status]:not(:empty) {margin-top:10px;font-size:15px}
 #ulilife-preview[data-app] .nx-sensors {position:relative;max-width:380px;margin:12px auto;background:white;border-radius:14px}
 #ulilife-preview[data-app] .nx-sensors img {display:block;width:100%;height:auto}
 #ulilife-preview[data-app] .nx-sensors i {position:absolute;border:2px solid #ca4e23;border-radius:50%;width:7.6%;aspect-ratio:1;left:26%;top:23%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #fff}
