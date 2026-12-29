@@ -462,9 +462,6 @@ body:has(.nr-view[open]) {overflow:hidden}
 #ulilife-preview[data-app] .nx-focus .nx-tool-use b {color:var(--ul-muted);font-size:14px;font-weight:550}
 #ulilife-preview[data-app] .nx-focus .nx-tool-use p {margin:6px 0 10px}
 #ulilife-preview[data-app] .nx-focus a {color:var(--ul-primary-hover);font:inherit;font-weight:680;text-decoration:underline;text-underline-offset:3px;line-height:1.45}
-#ulilife-preview[data-app] .nx-focus .nx-tool-use a {display:inline-block;color:#fff;background:var(--ul-primary);border-radius:10px;padding:11px 16px;text-decoration:none}
-#ulilife-preview[data-app] .nx-focus .nx-tool-use a:hover {background:var(--ul-primary-hover)}
-#ulilife-preview[data-app] .nx-focus .nx-tool-use small {display:block;margin-top:4px;color:var(--ul-muted);font-size:13px}
 #ulilife-preview[data-app] .nx-focus table {table-layout:fixed;width:100%;border-collapse:collapse;font:inherit;font-size:15px;text-align:center;background:white}
 #ulilife-preview[data-app] .nx-focus caption {text-align:left;color:var(--ul-primary);font-size:19px;font-weight:740;line-height:1.4;margin-bottom:10px}
 #ulilife-preview[data-app] .nx-focus :is(td,th) {padding:9px 5px;border-bottom:1px solid var(--ul-line);line-height:1.42}
