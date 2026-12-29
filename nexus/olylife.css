@@ -116,8 +116,7 @@ body:has([data-app="nexus-olylife"]) { background: #fbfaf7; }
 #ulilife-preview[data-app] .nx-middle {
   display:grid;grid-template-columns:26% minmax(0,1fr) 26%;margin-top:19px;align-items:stretch;gap:8px
 }
-#ulilife-preview[data-app] .nx-middle section {display:grid;grid-template: auto repeat(2,1fr) / minmax(0,1fr);gap:9px}
-#ulilife-preview[data-app] .nx-middle .nx-learn {grid-template-rows:auto repeat(4,1fr)}
+#ulilife-preview[data-app] .nx-middle section {display:grid;grid-template: auto repeat(3,1fr) / minmax(0,1fr);gap:9px}
 #ulilife-preview[data-app] .nx-learn [data-nx=plan]:lang(ko) {
   font-size:clamp(11px,3.55vw,15px);padding-inline:1px;letter-spacing:-.045em;white-space:nowrap
 }
