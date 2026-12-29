@@ -480,6 +480,11 @@ body:has(.nr-view[open]) {overflow:hidden}
 #ulilife-preview[data-app] .nx-ko-guides button {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;width:100%;height:auto;min-height:48px;padding:12px 14px;margin-top:8px;background:#e6f5ef;color:#075c51;border:1px solid #beddd4;border-radius:12px;font:inherit;font-weight:650;font-size:15px;line-height:1.5;text-align:left;cursor:pointer;word-break:keep-all}
 #ulilife-preview[data-app] .nx-ko-guides button span {white-space:nowrap;font-size:13px}
 #ulilife-preview[data-app] .nx-ko-guides button:hover {background:#d5eee5}
+#ulilife-preview[data-app] .nx-ko-guides small {display:block;margin-top:6px;font-size:13px;line-height:1.5;color:var(--ul-muted)}
+#ulilife-preview[data-app] .nx-filter {display:flex;align-items:stretch;background:#f2f7fa;border-radius:12px;overflow:hidden;max-width:420px;margin:13px auto}
+#ulilife-preview[data-app] .nx-filter img {display:block;width:42%;height:auto;object-fit:cover;align-self:stretch}
+#ulilife-preview[data-app] .nx-filter ol {display:grid;grid-template-rows:repeat(6,1fr);align-items:center;margin:0;padding:6% 4px 6% 29px;font-size:clamp(13px,3.6vw,16px);color:#143949;font-weight:600}
+#ulilife-preview[data-app] .nx-filter li::marker {color:#117568;font-weight:700}
 #ulilife-preview[data-app] .nx-ko-guides [role=status]:not(:empty) {margin-top:10px;font-size:15px}
 #ulilife-preview[data-app] .nx-sensors {position:relative;max-width:380px;margin:12px auto;background:white;border-radius:14px}
 #ulilife-preview[data-app] .nx-sensors img {display:block;width:100%;height:auto}
@@ -499,15 +504,24 @@ body:has(.nr-view[open]) {overflow:hidden}
   #ulilife-preview[data-app] .nx-focus table, #ulilife-preview[data-app] .nx-focus dl div {font-size:14px}
   #ulilife-preview[data-app] .nx-chapters button {font-size:13px}
 }
-#ulilife-preview[data-app] .nc-list article {padding:18px 0;border-bottom:1px solid #dbe6e8}
-#ulilife-preview[data-app] .nc-list article header {display:flex;align-items:center;gap:12px;background:none;padding:0;color:#12394a;position:static}
-#ulilife-preview[data-app] .nc-list header strong {background:#e2f3f4;color:#105e6a;border-radius:12px;width:58px;height:50px;display:grid;place-items:center;flex:none}
-#ulilife-preview[data-app] .nc-list h3 {font-size:17px;line-height:1.45;margin:0 0 3px;word-break:keep-all}
-#ulilife-preview[data-app] .nc-list small {color:#456471;overflow-wrap:anywhere;font-size:13px}
-#ulilife-preview[data-app] .nc-list article>div {display:flex;gap:8px;margin-top:12px}
+#ulilife-preview[data-app] .nc-list h3 {font-size:20px;color:#0a655f;margin:18px 0 8px;line-height:1.4;word-break:keep-all}
+#ulilife-preview[data-app] .nc-list h4 {font-size:16px;color:#203b4b;line-height:1.4;margin:0 0 10px;word-break:keep-all}
+#ulilife-preview[data-app] .nc-list>article {padding:6px 0 18px}
+#ulilife-preview[data-app] .nc-list>article+article {border-top:1px solid #dae5e8;padding-top:18px}
+#ulilife-preview[data-app] .nc-list .nc-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#ulilife-preview[data-app] .nc-list .nc-other {padding-top:18px;border-top:1px solid #dae5e8}
+#ulilife-preview[data-app] .nc-list .nc-other article {display:grid;grid-row:span 2;grid-template-rows:subgrid}
+#ulilife-preview[data-app] .nc-list .nc-other h3 {margin:0;font-size:16px;align-self:end}
 #ulilife-preview[data-app] .nc-list button {color:#115975;border:1px solid #b8d8e2;min-height:44px;background:white;border-radius:10px;padding:9px;font:inherit;font-weight:600;cursor:pointer}
-#ulilife-preview[data-app] .nc-list [data-cert] {flex:1;display:flex;align-items:center;justify-content:space-between;font-size:15px}
-#ulilife-preview[data-app] .nc-list button:hover {background:#e6f5f8}
+#ulilife-preview[data-app] .nc-list [data-cert] {display:flex;flex-direction:column;justify-content:space-between;padding:0;width:100%;overflow:hidden;cursor:zoom-in;border-color:#d2e0e4;font-size:14px;line-height:1.35}
+#ulilife-preview[data-app] .nc-list [data-cert]:disabled {opacity:1;cursor:progress}
+#ulilife-preview[data-app] .nc-list .nc-paper {width:100%;display:grid;place-items:center;aspect-ratio:1/1.4;background:#f3f7f8}
+#ulilife-preview[data-app] .nc-list .nc-paper img {display:block;grid-area:1/1;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+#ulilife-preview[data-app] .nc-list .nc-paper small {grid-area:1/1;padding:5px}
+#ulilife-preview[data-app] .nc-list .nc-paper img[hidden],#ulilife-preview[data-app] .nc-list .nc-paper small:empty {display:none}
+#ulilife-preview[data-app] .nc-list .nc-label {display:flex;flex:1;align-items:center;justify-content:center;gap:5px;width:100%;min-height:40px;padding:6px;background:#f2f8fa}
+#ulilife-preview[data-app] .nc-list .nc-label svg {flex:none}
+#ulilife-preview[data-app] .nc-list button:hover,#ulilife-preview[data-app] .nc-list [data-cert]:hover .nc-label {background:#e1f2f6}
 #ulilife-preview[data-app] .nc-list dialog {width:min(94vw,870px);height:min(93dvh,1260px);margin:auto;padding:0;overflow:hidden;border:0;border-radius:15px}
 #ulilife-preview[data-app] .nc-list dialog[open] {display:flex;flex-direction:column}
 #ulilife-preview[data-app] .nc-list dialog::backdrop {background:rgba(5,22,32,.77)}
@@ -517,11 +531,3 @@ body:has(.nr-view[open]) {overflow:hidden}
 #ulilife-preview[data-app] .nc-nav button:disabled {opacity:.42}
 #ulilife-preview[data-app] .nc-view {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#f3f7f8}
 #ulilife-preview[data-app] .nc-view img {display:block;max-width:none;height:auto;cursor:zoom-in}
-#ulilife-preview[data-app] .nc-view img[hidden],#ulilife-preview[data-app] .nc-view p:empty {display:none}
-#ulilife-preview[data-app] .nc-view p {padding:24px;text-align:center}
-#ulilife-preview[data-app] .nc-list header p {margin:3px 0 0;color:#115975;line-height:1.45;font-weight:650;font-size:15px}
-#ulilife-preview[data-app] .nc-list header small {display:block;line-height:1.35;margin-top:2px}
-#ulilife-preview[data-app] .nc-list dl {margin:12px 0 0;background:#f2f6f7;padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.6;color:#24475a}
-#ulilife-preview[data-app] .nc-list dl div {display:flex;flex-wrap:wrap;gap:0 10px}
-#ulilife-preview[data-app] .nc-list dt {min-width:66px}
-#ulilife-preview[data-app] .nc-list dd {font-variant-numeric:tabular-nums;margin:0;font-weight:600;overflow-wrap:anywhere}
