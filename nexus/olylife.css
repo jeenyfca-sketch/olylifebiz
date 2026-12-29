@@ -65,6 +65,8 @@ body:has([data-app="nexus-olylife"]) { background: #fbfaf7; }
 #ulilife-preview[data-app] .nx-connect .nx-talk:lang(ko) {
   padding-inline:2px;letter-spacing:-.04em;font-size:clamp(12px,3.75vw,15px)
 }
+#ulilife-preview[data-app]:not([data-screen=home]) #np-register-shortcut {display:none}
+#ulilife-preview[data-app] #np-register-shortcut span {word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 #ulilife-preview[data-app] .nx-contact-active {display:flex;flex-direction:column;min-width:0}
 #ulilife-preview[data-app] .nx-contact-active a.nx-talk {flex:1;border-radius:14px 14px 0 0;min-height:60px;gap:3px}
 #ulilife-preview[data-app] .nx-contact-active button {
@@ -244,12 +246,11 @@ body:has([data-app="nexus-olylife"]) { background: #fbfaf7; }
 #ulilife-preview[data-app] .nx-instructions details[open] summary::after {transform:rotate(225deg);margin-bottom:-4px}
 #ulilife-preview[data-app] .nx-instructions summary:focus-visible {outline:3px solid var(--ul-primary)}
 #ulilife-preview[data-app] .nx-instructions details p {margin:0 2px 14px;color:var(--ul-muted)}
-#ulilife-preview[data-app] .nx-instructions :is(.nx-product-contact,.nx-product-register) {
+#ulilife-preview[data-app] .nx-instructions .nx-product-contact {
   display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;width:100%;
   padding:10px;border-radius:12px;border:0;text-decoration:none;background:#fee500;color:#241c0d;
   font-size:16px;font-weight:700;margin:20px 0 0
 }
-#ulilife-preview[data-app] .nx-instructions .nx-product-register {background:#fff;border:1px solid var(--ul-line);color:var(--ul-primary)}
 #ulilife-preview[data-app] .nx-features {container-type:inline-size}
 #ulilife-preview[data-app] .nx-technology {
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,228px),1fr));gap:14px 22px;
